@@ -1,0 +1,321 @@
+\input{./src/main.sty}
+% Additional SI unit for Fahrenheit
+\DeclareSIUnit\fahrenheit{\degree F}
+
+\begin{document}
+
+\begin{enumerate}
+    \item  Calculate the value of the screening function at values of 
+        $r/a = 1, 5, 10$ and 15 using the following analytical approximations 
+        for the Thomas Fermi screening function: the Sommerfeld, and the 
+        Moliere approximations. Note: r is a radial distance, $a = a_{TF}$ and 
+        $r/a$ is equal to $x$ in the approximations to Thomas Fermi screening 
+        function.
+
+    \boxedanswer{
+        \textbf{Sommerfeld}
+
+        \begin{align*}
+            \chi(x) &= \left[ 1 + \left(\frac{x}{12^{2/3}}\right)^\lambda
+                \right]^{-3/\lambda}, \lambda = 0.772 \\
+                x &= r/a_{TF} = 1,5,10,15 \\
+                \Aboxed{\chi(x) &=  0.385,0.0726,0.0228,0.0102}
+        \end{align*}
+        
+        \textbf{Moliere}
+
+        \begin{align*}
+            \chi &= 0.35\exp(-0.3x) + 0.55\exp(-1.2x) + 0.10\exp(-6.0x) \\
+            x &= r/a_{TF} = 1,5,10,15 \\
+            \Aboxed{\chi(x) &= 0.425, 0.0795, 0.0174, 0.00389}
+        \end{align*}
+
+
+    }
+
+    \pagebreak
+
+    \item What is the maximum energy transferred to electrons, silicon atoms, and copper
+atoms by incident 100 keV electrons, silicon ions, and copper ions?
+
+\boxedanswer{
+
+    Assume nuclear scattering and kinetic interactions only. A matrix of 3x3
+    transfer energies will be made, for each combination of the projectile and
+    target particle.
+
+    \begin{align*}
+    T_{\text{max}} &= \frac{4M_1M_2}{(M_1+M_2)^2} \\
+    m_{e} &= \SI{9.1093837139e-31}{kg}/\SI{2.6605402E-27}{amu/kg} = \SI{0.0005486}{amu}  \\
+    m_{Si} &= \SI{28}{amu} \\
+    m_{Cu} &= \SI{64}{amu} \\
+    \end{align*}
+
+    \centering
+    \begin{tabular}{|l|l|l|}
+        \hline
+        Projectile & Target & $T_max$ (keV) \\
+        \hline
+        Electron     & Electron     & 100.0 \\
+        Electron     & Silicon      & 0.007813 \\
+        Electron     & Copper       & 0.003453\\ 
+        Silicon      & Electron     & 0.007813 \\
+        Silicon      & Silicon      & 100.0 \\
+        Silicon      & Copper       & 85.023852 \\
+        Copper       & Electron     & 0.003453 \\
+        Copper       & Silicon      & 85.023852 \\
+        Copper       & Copper       & 100.0 \\
+        \hline
+    \end{tabular}
+
+
+}
+
+\pagebreak
+
+    \item Calculate the differential scattering cross-section per solid angle for 100 keV Ar
+        ions incident on Ni for laboratory scatterings of \SI{10}{\degree},
+        \SI{15}{\degree}, \SI{45}{\degree} using this equation:
+
+\begin{align*}
+    \frac{d\sigma(\theta_c)}{d\Omega} &= \left( \frac{\alpha}{2E_c} \right)^2 \frac{1}{\sin^4(\theta_c/2)} \\
+    \alpha &= Z_1 Z_2 e^2
+\end{align*}
+
+\boxedanswer{
+    \begin{align*}    
+        \frac{d\sigma(\theta_c)}{d\Omega} &= \left( \frac{\alpha}{2E_c} \right)^2 \frac{1}{\sin^4(\theta_c/2)} \\
+        e^2 &= \SI{14.4}{eV\cdot \angstrom} \\
+        Z_1 &= 18 \\
+        Z_2 &= 28 \\
+        E_c &= \SI{1e5}{eV} \\
+        \theta_c & = \sin^{-1}\left(\frac{M_1}{M_2}\sin(\theta_{lab})\right) \\
+        \theta_{lab} &= 10, 15, 45 \si{\degree} \\
+        \theta_c &= 0.122, 0.187, 0.519 \\
+        \frac{d\sigma(\theta_c)}{d\Omega} &=  \num{2.0261e6},7103.2 \si{\angstrom^2/sr}
+    \end{align*}
+}
+
+\pagebreak
+
+\item Calculate the probability P(E,W) for 100 keV Ar incident on Ni for 
+    laboratory scattering angles of \SI{10}{\degree} and \SI{45}{\degree} for 
+    Ni thicknesses of 10 and 100 nm using:
+
+\begin{equation*}
+    P(E,\Omega) d\Omega \equiv \frac{dP(E)}{d\Omega}d\Omega = \frac{d\sigma(E)}{d\Omega} N  dx d\Omega
+\end{equation*}
+
+Note: see problem 3
+
+\boxedanswer{
+    \begin{align*}
+        P(E,\Omega) &= \frac{d\sigma}{d\Omega} N dx \\
+        N &= \frac{\rho N_A}{A} \\
+          & \rho = \SI{8.90}{g/cm^3} \\
+          &  N_A = \SI{6.022e-23}{mol^-1} \\
+          &  A = \SI{59}{amu} \\
+        N &= \SI{0.0908}{atoms/\angstrom^3} \\
+        t &= 10, 100 \si{nm} = 100, 1000 \si{\angstrom} \\
+    \end{align*}
+
+    For \SI{10}{\degree}:
+
+    \begin{align*}
+        \frac{d\sigma(\theta_c)}{d\Omega} &=  \num{2.0261e6} \si{\angstrom^2/sr} \\
+        \Aboxed{P(E,\Omega) &= \num{2.0261e8}, \num{2.0261e9}\si{sr^{-1}}}
+    \end{align*}
+    
+    For \SI{45}{\degree}:
+
+    \begin{align*}
+        \frac{d\sigma(\theta_c)}{d\Omega} &=  7103.2 \si{\angstrom^2/sr} \\
+        \Aboxed{P(E,\Omega) &= 710320, \num{71032e6}\si{sr^{-1}}}
+    \end{align*}
+}
+
+\pagebreak
+
+\item At what velocity are the following ions fully stripped: He, C, Si, Ar and Xe? Use
+the following expression:
+
+\begin{equation}
+    \frac{Z^*}{Z} = 1 - \exp\left[ -0.92 v_1 / (v_0Z_1^{2/3})\right]
+\end{equation}
+
+where Z is the total number of electrons which would surround the ion in its
+ground state (i.e., the atomic number), Z* is the charge on the ion, $\nu_1$ is the
+ion velocity, and $\nu_0$ is the Bohr velocity of an electron in the innermost orbit of
+a hydrogen atom, i.e. $v_0 \approx \SI{2.2e8}{cm/s}$. What form of the electronic
+stopping should be used for fully stripped ions? What form should be used if
+the ions are not fully stripped?
+
+\boxedanswer{
+
+    An ion is fully stripped when $v \ge v_0 Z_1^{2/3}$:
+    
+    \begin{align*}
+        Z &= 2,6,28,40,131 \\
+        v_0 &= \SI{2.2e8}{cm/s} \\
+        v &= v_0 Z_1^{2/3} \\
+        \Aboxed{v &= \num{3.4923e8},\num{7.2642e8},\num{2.0286e9},\num{2.5731e9},\num{5.6746e9} \si{cm/s} }
+        \Aboxed{Z/Z^* &= 0.60148 \text{ in all cases}}
+    \end{align*}
+
+    When fully stripped, use:
+
+    \begin{equation*}
+        \boxed{-\frac{dE}{dx}|_e = \frac{3\pi Z_1^2 e^4}{E} nZ_2 \left(\frac{M_1}{m_e}\right)\ln\frac{2m_ev^2}{10Z_2}}
+    \end{equation*}
+     
+    For partially stripped:
+
+
+    \begin{equation*}
+        \boxed{S_e(E) = K_LE^{1/2}}
+    \end{equation*}
+
+}
+
+\pagebreak
+
+\item For \SI{100}{\kilo\electronvolt} implantation of As ions (singly ionized As)
+into Si at current of \SI{1}{\milli\ampere} over an area of
+\SI{200}{\centi\meter\squared} for \SI{10}{min}.
+
+\begin{enumerate}
+    \item What is the number of implanted ions per centimeter squared?
+
+        \boxedanswer{
+            \begin{align*}
+                Q &= It = \num{1e-3} 600 = \SI{0.6}{C} \\
+                N &= \frac{Q}{e} = \SI{3.75e18}{ions} \\
+                \Phi &= N/A = \SI{3.75e18}{ions}/\SI{200}{cm^2} \\
+                \Aboxed{\Phi &= \SI{1.9e16}{ions/cm^2}}
+            \end{align*}
+        }
+
+    \item What is the value of the projected range, $R_p$, and range
+        straggling, $\Delta R_p$?
+        
+    \boxedanswer{
+        The projected range is 714.9A found using TRIM. The straggling is 
+        247.3A. 
+    }
+
+    \item What is the concentration of implanted As (per centimeter cubed) at
+        $x = R_p$
+
+    \boxedanswer{
+       Found using a script attached to this exam and the TRIM data. \par
+======================================================= \par
+  As Ion Concentration at Average Range (Rp) \par
+======================================================= \par
+  Target depth          : 714.9 Å \par
+
+  Implant dose          : 1.9e16 ions/cm² \par
+
+  Distribution value    : 219.7359626666666 (atoms/cm³)/(atoms/cm²) \par
+
+  Concentration         : 4.1749832906666655e18 atoms/cm³  \par
+
+=======================================================
+
+    }
+
+\end{enumerate}
+
+\pagebreak
+
+\item For 100 keV implantation of As ions (singly ionized molecules): what is the
+velocity of the molecules? If the molecule breaks into two As ions when it hits
+the Si, what is the projected range of the As ions?
+
+\boxedanswer{
+
+    \begin{align*}
+        E &= \SI{100000}{keV}\SI{1.602e-19}{J/eV} = \SI{1.602e-14}{J} \\
+        v = \sqrt\frac{2E}{m} \\
+        m = 75 \cdot 2 \cdot \SI{1.660539e-27}{kg/amu} \\
+        v = \SI{358654}{m/s}
+    \end{align*}
+
+    The range is found using TRIM: 398.3A. This assumes that the energy of
+    the As atom is cut in half exactly. 
+
+
+}
+
+\pagebreak
+
+\item Do the following:
+    \begin{enumerate}
+        \item Calculate the damage energy, $n(E)$, for a 3 keV self-ion Si PKA.
+
+            \boxedanswer{
+                \begin{align*}
+                    n(E) &= 0.8E \\
+                    \Aboxed{n(E) &= 2.4 \si{keV}} \\
+                \end{align*}
+            }
+
+        \item Calculate the average number of displacements using the modified
+            Kinchin-Pease equation.
+
+            \boxedanswer{
+                \begin{align*}
+                    N_d &= \frac{0.8n(E)}{2E_d} \\
+                    E_d &= 15 \text{ for Si} \\
+                    N_d &= \frac{0.8(2.4)}{2(15)} \\
+                    \Aboxed{N_d &= 64\si{displacements}}
+                \end{align*}
+            }
+
+    \end{enumerate}
+
+\pagebreak
+
+\item For 100 keV Fe ion in Fe with an ion with range $R$ and dose $\phi$, what
+    is the approximated dpa per unit dose in the implanted region?
+
+        \boxedanswer{
+        \begin{align*}
+            dpa &= \frac{\phi 0.4 v(E)}{NRE_d} \\
+            \phi &= \phi \\
+            v(E) &= 0.8\cdot \SI{100}{keV} = \SI{80000}{eV} \\
+            N &= \frac{\rho N_A}{M} =\frac{7.87}{55.845}\cdot \SI{6.022e23}{mol^{-1}} = \SI{8.5e22}{cm^{-2}} \\
+            R &= 340A \\
+            E_d &= \SI{40}{eV} \\
+            dpa &= \frac{\phi \cdot  0.4 \cdot 80000}{\SI{8.5e22}{cm^{-2}}\cdot\SI{340}{\angstrom}\cdot \SI{44}{eV}} \\
+            \Aboxed{\frac{dpa}{\phi} &= \frac{0.4 \cdot 80000}{\SI{8.5e22}{cm^{-2}}\cdot\SI{340}{\angstrom}\cdot \SI{44}{eV}}}
+        \end{align*}
+
+        Range came from SRIM.
+}
+
+\pagebreak
+
+\item Do the following:
+
+    \begin{enumerate}
+        \item What is a nominal number for the atomic density of metals?
+            \boxedanswer{
+                \SI{9e22}{atoms/cm^3}
+            }
+        \item What is the nominal atomic areal density of metals?
+            \boxedanswer{
+                The nomial areal density is $N^{2/3}$.
+            }
+        \item For an atom sitting in a lattice at room temperature, what is
+            the approximate time it take that atom to undergo one vibrational
+            ossilation?
+
+            \boxedanswer{
+                \SI{1e-13}{sec}
+            }
+
+    \end{enumerate}
+
+\end{enumerate}
+
+\end{document}
