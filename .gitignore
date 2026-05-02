@@ -12,3 +12,7 @@ svg-inkscape/
 pdflatex*
 *.synctex
 *.fls
+fonts
+font
+_minted
+_mint
