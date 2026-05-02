@@ -9,8 +9,8 @@
 \usepackage{pdflscape} % in the preamble
 
 % Font packages - XeLaTeX/LuaLaTeX vs pdfLaTeX compatibility
-\usepackage{ifxetex,ifluatex}
-\ifxetex
+% \usepackage{ifxetex,ifluatex}
+% \ifxetex
 \usepackage{fontspec}
 \setmainfont{Linux Libertine O}[
   Ligatures=TeX,
@@ -21,21 +21,30 @@
   Numbers=OldStyle
 ]
 % \setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
-\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
-\else\ifluatex
-\usepackage{fontspec}
-\setmainfont{Linux Libertine O}[
-  Ligatures=TeX,
-  Numbers=OldStyle
+% \setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\setmonofont{JuliaMono}[
+  % Path = ./fonts/,          % if you have it locally
+  Extension = .ttf,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-RegularItalic,
+  BoldItalicFont = *-BoldItalic,
+  Scale = 0.85
 ]
-\setsansfont{Linux Biolinum O}[
-  Ligatures=TeX,
-  Numbers=OldStyle
-]
-\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
-\else
-\usepackage{libertine}
-\fi\fi
+% \else\ifluatex
+% \usepackage{fontspec}
+% \setmainfont{Linux Libertine O}[
+%   Ligatures=TeX,
+%   Numbers=OldStyle
+% ]
+% \setsansfont{Linux Biolinum O}[
+%   Ligatures=TeX,
+%   Numbers=OldStyle
+% ]
+% \setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+% \else
+% \usepackage{libertine}
+% \fi\fi
 
 % Math packages
 \usepackage{amsmath,amssymb,amsthm}

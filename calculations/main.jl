@@ -1,3 +1,5 @@
+using Unitful, PhysicalConstants.CODATA2018
+
 function problem1()
     λ = 0.772
     x = [1,5,10,15]
@@ -119,6 +121,7 @@ function problem5()
 end
 
 function problem6()
+    println("Problem 6")
     I = 1e-3
     t = 600
     e = 1.602e-19 
@@ -205,29 +208,42 @@ end
 
 function problem7()
     println("Problem 7")
-    E = 100000 *1.602e-19
-    m = 75*2*1.660539e-27
-    v = √(2*E / m)
+    E = 100u"keV"
+    m = 2*75u"u"
+    v = upreferred(√(2*E / m))
     println(v)
 end
 
 function problem8() 
-    E = 3000
+   println("Problem 8")
+   E = 3u"keV"
    N = 0.8*E 
-   E_d = 15
-   println("Problem 8 damage energy: $N")
-   d = 0.8*N / (2*E_d)
+   E_d = 15u"eV"
+   println("Damage energy: $N")
+   d = upreferred(0.8*N / (2*E_d))
+   println("Displacements: $d displacements")
 end
 
 function problem9()
-    dpa = 0.4*80000/(8.5e22*340e-8*44)
+   println("Problem 9")
+    E = 100u"keV"
+    v_E = 0.8 * E
+    ρ = 7.87u"g/cm^3"
+    N_A = AvogadroConstant
+    M = 55.845u"g/mol"
+    N = ρ * N_A / M
+    E_d = 44u"eV"
+    R = 340u"Å"
+    println("N = $N")
+    dpa = uconvert(u"cm^2", 0.4*v_E / (N*R*E_d))
+    println("dpa = $dpa")
 end
 
-problem1()
-problem2()
-problem3and4()
-problem5()
+#  problem1()
+#  problem2()
+#  problem3and4()
+#  problem5()
 problem6()
-problem7()
-problem8()
-problem9()
+#  problem7()
+#  problem8()
+#  problem9()

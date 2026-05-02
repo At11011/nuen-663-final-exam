@@ -207,7 +207,14 @@ into Si at current of \SI{1}{\milli\ampere} over an area of
         $x = R_p$
 
     \boxedanswer{
+
        Found using a script attached to this exam and the TRIM data. \par
+
+       \textbf{To find the concentration, multiply the dose by the distribution value
+       at the range. The script interpolates the SRIM range data to determine
+       the distribution value at the range, and then multiplies it by the dose
+   to find the concentration at the range.}
+
 ======================================================= \par
   As Ion Concentration at Average Range (Rp) \par
 ======================================================= \par
@@ -217,7 +224,7 @@ into Si at current of \SI{1}{\milli\ampere} over an area of
 
   Distribution value    : 219.7359626666666 (atoms/cm³)/(atoms/cm²) \par
 
-  Concentration         : 4.1749832906666655e18 atoms/cm³  \par
+  \boxed{Concentration         : 4.1749832906666655e18 atoms/cm³} \par
 
 =======================================================
 
@@ -234,7 +241,7 @@ the Si, what is the projected range of the As ions?
 \boxedanswer{
 
     \begin{align*}
-        E &= \SI{100000}{keV}\SI{1.602e-19}{J/eV} = \SI{1.602e-14}{J} \\
+        E &= \SI{100000}{keV}\cdot \SI{1.602e-19}{J/eV} = \SI{1.602e-14}{J} \\
         v = \sqrt\frac{2E}{m} \\
         m = 75 \cdot 2 \cdot \SI{1.660539e-27}{kg/amu} \\
         v = \SI{358654}{m/s}
@@ -267,7 +274,7 @@ the Si, what is the projected range of the As ions?
                     N_d &= \frac{0.8n(E)}{2E_d} \\
                     E_d &= 15 \text{ for Si} \\
                     N_d &= \frac{0.8(2.4)}{2(15)} \\
-                    \Aboxed{N_d &= 64\si{displacements}}
+                    \Aboxed{N_d &= \SI{64}{displacements}}
                 \end{align*}
             }
 
@@ -286,11 +293,11 @@ the Si, what is the projected range of the As ions?
             N &= \frac{\rho N_A}{M} =\frac{7.87}{55.845}\cdot \SI{6.022e23}{mol^{-1}} = \SI{8.5e22}{cm^{-2}} \\
             R &= 340A \\
             E_d &= \SI{40}{eV} \\
-            dpa &= \frac{\phi \cdot  0.4 \cdot 80000}{\SI{8.5e22}{cm^{-2}}\cdot\SI{340}{\angstrom}\cdot \SI{44}{eV}} \\
-            \Aboxed{\frac{dpa}{\phi} &= \frac{0.4 \cdot 80000}{\SI{8.5e22}{cm^{-2}}\cdot\SI{340}{\angstrom}\cdot \SI{44}{eV}}}
+            dpa &= \frac{\phi \cdot  0.4 \cdot \SI{80000}{eV}}{\SI{8.5e22}{cm^{-2}}\cdot\SI{340}{\angstrom}\cdot \SI{44}{eV}} \\
+            \Aboxed{dpa &= \SI{2.52e-15}{cm^2}}
         \end{align*}
 
-        Range came from SRIM.
+        Range came from TRIM, with a value of \SI{340}{\angstrom}.
 }
 
 \pagebreak
@@ -317,5 +324,12 @@ the Si, what is the projected range of the As ions?
     \end{enumerate}
 
 \end{enumerate}
+
+\pagebreak
+
+\section{Supporting code}
+
+
+\inputminted{julia}{calculations/main.jl}
 
 \end{document}

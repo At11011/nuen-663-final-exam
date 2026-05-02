@@ -1,0 +1,251 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k}{using}\PYG{+w}{ }\PYG{n}{Unitful}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{PhysicalConstants}\PYG{o}{.}\PYG{n}{CODATA2018}
+
+\PYG{k}{function}\PYG{+w}{ }\PYG{n}{problem1}\PYG{p}{()}
+\PYG{+w}{    }\PYG{n}{λ}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.772}
+\PYG{+w}{    }\PYG{n}{x}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{l+m+mi}{5}\PYG{p}{,}\PYG{l+m+mi}{10}\PYG{p}{,}\PYG{l+m+mi}{15}\PYG{p}{]}
+\PYG{+w}{    }\PYG{n}{χ\PYGZus{}sommer}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nd}{@.}\PYG{+w}{ }\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{x}\PYG{o}{/}\PYG{p}{(}\PYG{l+m+mi}{12}\PYG{o}{\PYGZca{}}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{o}{/}\PYG{l+m+mi}{3}\PYG{p}{)))}\PYG{o}{\PYGZca{}}\PYG{n}{λ}\PYG{p}{)}\PYG{o}{\PYGZca{}}\PYG{p}{(}\PYG{o}{\PYGZhy{}}\PYG{l+m+mi}{3}\PYG{o}{/}\PYG{n}{λ}\PYG{p}{)}
+
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Question 1, Sommerfeld\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{χ\PYGZus{}sommer}
+\PYG{+w}{        }\PYG{n}{print}\PYG{p}{(}\PYG{n}{round}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sigdigits}\PYG{o}{=}\PYG{l+m+mi}{3}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{},\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{end}
+
+\PYG{+w}{    }\PYG{n}{χ\PYGZus{}moliere}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nd}{@.}\PYG{+w}{ }\PYG{l+m+mf}{0.35}\PYG{n}{exp}\PYG{p}{(}\PYG{o}{\PYGZhy{}}\PYG{l+m+mf}{0.3}\PYG{n}{x}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mf}{0.55}\PYG{n}{exp}\PYG{p}{(}\PYG{o}{\PYGZhy{}}\PYG{l+m+mf}{1.2}\PYG{n}{x}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mf}{0.10}\PYG{n}{exp}\PYG{p}{(}\PYG{o}{\PYGZhy{}}\PYG{l+m+mf}{6.0}\PYG{n}{x}\PYG{p}{)}
+\PYG{+w}{    }
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n\PYGZbs{}n}\PYG{l+s}{Question 1, Moliere\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{χ\PYGZus{}moliere}
+\PYG{+w}{        }\PYG{n}{print}\PYG{p}{(}\PYG{n}{round}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sigdigits}\PYG{o}{=}\PYG{l+m+mi}{3}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{},\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{end}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{()}
+\PYG{k}{end}
+
+\PYG{k}{function}\PYG{+w}{ }\PYG{n}{problem2}\PYG{p}{()}
+\PYG{+w}{    }\PYG{c}{\PYGZsh{} Masses in atomic mass units (amu)}
+\PYG{+w}{    }\PYG{n}{e\PYGZus{}m}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{9.1093837139e\PYGZhy{}31}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mf}{1.6605402e\PYGZhy{}27}\PYG{+w}{  }\PYG{c}{\PYGZsh{} electron mass in amu}
+\PYG{+w}{    }\PYG{n}{si\PYGZus{}m}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{28.0855}\PYG{+w}{    }\PYG{c}{\PYGZsh{} silicon mass in amu}
+\PYG{+w}{    }\PYG{n}{cu\PYGZus{}m}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{63.546}\PYG{+w}{     }\PYG{c}{\PYGZsh{} copper mass in amu}
+
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Electron mass (amu): }\PYG{l+s+si}{\PYGZdl{}e\PYGZus{}m}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Silicon mass (amu):  }\PYG{l+s+si}{\PYGZdl{}si\PYGZus{}m}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Copper mass (amu):   }\PYG{l+s+si}{\PYGZdl{}cu\PYGZus{}m}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{()}
+
+\PYG{+w}{    }\PYG{n}{E\PYGZus{}0}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{100.0}\PYG{+w}{  }\PYG{c}{\PYGZsh{} incident energy in keV}
+
+\PYG{+w}{    }\PYG{n}{projectiles}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[(}\PYG{l+s}{\PYGZdq{}Electron\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{e\PYGZus{}m}\PYG{p}{),}\PYG{+w}{ }\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Silicon\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{si\PYGZus{}m}\PYG{p}{),}\PYG{+w}{ }\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Copper\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cu\PYGZus{}m}\PYG{p}{)]}
+\PYG{+w}{    }\PYG{n}{targets}\PYG{+w}{     }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[(}\PYG{l+s}{\PYGZdq{}Electron\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{e\PYGZus{}m}\PYG{p}{),}\PYG{+w}{ }\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Silicon\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{si\PYGZus{}m}\PYG{p}{),}\PYG{+w}{ }\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Copper\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cu\PYGZus{}m}\PYG{p}{)]}
+
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}=\PYGZdq{}}\PYG{o}{\PYGZca{}}\PYG{l+m+mi}{60}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Maximum Energy Transfer T\PYGZus{}max (keV)\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}E\PYGZus{}0 = }\PYG{l+s+si}{\PYGZdl{}E\PYGZus{}0}\PYG{l+s}{ keV,  T\PYGZus{}max = E\PYGZus{}0 * 4*M1*M2 / (M1+M2)\PYGZca{}2\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}=\PYGZdq{}}\PYG{o}{\PYGZca{}}\PYG{l+m+mi}{60}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Projectile   | Target       | T\PYGZus{}max (keV)\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}\PYGZhy{}\PYGZdq{}}\PYG{o}{\PYGZca{}}\PYG{l+m+mi}{60}\PYG{p}{)}
+
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{p\PYGZus{}name}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{M1}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{projectiles}
+\PYG{+w}{        }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{t\PYGZus{}name}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{M2}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{targets}
+\PYG{+w}{            }\PYG{n}{T\PYGZus{}max}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{E\PYGZus{}0}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mi}{4}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{M1}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{M2}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{M1}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{M2}\PYG{p}{)}\PYG{o}{\PYGZca{}}\PYG{l+m+mi}{2}
+\PYG{+w}{            }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s+si}{\PYGZdl{}}\PYG{p}{(}\PYG{n}{rpad}\PYG{p}{(}\PYG{n}{p\PYGZus{}name}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{12}\PYG{p}{))}\PYG{l+s}{ | }\PYG{l+s+si}{\PYGZdl{}}\PYG{p}{(}\PYG{n}{rpad}\PYG{p}{(}\PYG{n}{t\PYGZus{}name}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{12}\PYG{p}{))}\PYG{l+s}{ | }\PYG{l+s+si}{\PYGZdl{}}\PYG{p}{(}\PYG{n}{round}\PYG{p}{(}\PYG{n}{T\PYGZus{}max}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{digits}\PYG{o}{=}\PYG{l+m+mi}{6}\PYG{p}{))}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{end}
+\PYG{+w}{    }\PYG{k}{end}
+
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}=\PYGZdq{}}\PYG{o}{\PYGZca{}}\PYG{l+m+mi}{60}\PYG{p}{)}
+\PYG{k}{end}
+
+\PYG{k}{function}\PYG{+w}{ }\PYG{n}{problem3and4}\PYG{p}{()}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Problem 3\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{Z\PYGZus{}1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{18}
+\PYG{+w}{    }\PYG{n}{M\PYGZus{}1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{40}
+\PYG{+w}{    }\PYG{n}{Z\PYGZus{}2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{28}
+\PYG{+w}{    }\PYG{n}{M\PYGZus{}2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{58}
+\PYG{+w}{    }\PYG{n}{E\PYGZus{}c}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{100}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{M\PYGZus{}2}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{M\PYGZus{}1}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{M\PYGZus{}2}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{e2}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{14.4}
+\PYG{+w}{    }\PYG{n}{α}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Z\PYGZus{}1}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{Z\PYGZus{}2}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{e2}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}α: }\PYG{l+s+si}{\PYGZdl{}α}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{θ}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{l+m+mi}{10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{15}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{45}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n+nb}{π}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{180}
+\PYG{+w}{    }\PYG{n}{θ\PYGZus{}c}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nd}{@.}\PYG{+w}{ }\PYG{n}{θ}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{asin}\PYG{p}{(}\PYG{n}{M\PYGZus{}1}\PYG{o}{/}\PYG{n}{M\PYGZus{}2}\PYG{o}{*}\PYG{n}{sin}\PYG{p}{(}\PYG{n}{θ}\PYG{p}{))}
+
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}θ\PYGZus{}c\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{θ\PYGZus{}c}
+\PYG{+w}{        }\PYG{n}{print}\PYG{p}{(}\PYG{n}{round}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sigdigits}\PYG{o}{=}\PYG{l+m+mi}{5}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mi}{180}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n+nb}{π}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{},\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{end}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{()}
+
+\PYG{+w}{    }\PYG{n}{dσ\PYGZus{}dΩ}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nd}{@.}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{α}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m+mi}{4}\PYG{n}{E\PYGZus{}c}\PYG{p}{)}\PYG{o}{\PYGZca{}}\PYG{l+m+mi}{2}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{sin}\PYG{p}{(}\PYG{n}{θ\PYGZus{}c}\PYG{o}{/}\PYG{l+m+mi}{2}\PYG{p}{)}\PYG{o}{\PYGZca{}}\PYG{l+m+mi}{4}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s}{dθ/dΩ\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{dσ\PYGZus{}dΩ}
+\PYG{+w}{        }\PYG{n}{print}\PYG{p}{(}\PYG{n}{round}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sigdigits}\PYG{o}{=}\PYG{l+m+mi}{5}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{},\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{end}
+
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n\PYGZbs{}n}\PYG{l+s}{Problem 4\PYGZdq{}}\PYG{p}{)}
+
+\PYG{+w}{    }\PYG{n}{ρ}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{8.9}
+\PYG{+w}{    }\PYG{n}{A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{59}
+\PYG{+w}{    }\PYG{n}{N\PYGZus{}A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{6.022e23}
+\PYG{+w}{    }\PYG{n}{N}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{ρ}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{N\PYGZus{}A}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{A}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}24}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}N = }\PYG{l+s+si}{\PYGZdl{}N}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+
+\PYG{+w}{    }\PYG{n}{t}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{l+m+mi}{10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{100}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mi}{10}
+
+\PYG{+w}{    }\PYG{n}{p10}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nd}{@.}\PYG{+w}{ }\PYG{n}{dσ\PYGZus{}dΩ}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{t}
+\PYG{+w}{    }\PYG{n}{p45}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nd}{@.}\PYG{+w}{ }\PYG{n}{dσ\PYGZus{}dΩ}\PYG{p}{[}\PYG{l+m+mi}{3}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{t}
+
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s}{P10\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{p10}
+\PYG{+w}{        }\PYG{n}{print}\PYG{p}{(}\PYG{n}{round}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sigdigits}\PYG{o}{=}\PYG{l+m+mi}{5}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{},\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{end}
+
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n\PYGZbs{}n}\PYG{l+s}{P45\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{p45}
+\PYG{+w}{        }\PYG{n}{print}\PYG{p}{(}\PYG{n}{round}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sigdigits}\PYG{o}{=}\PYG{l+m+mi}{5}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{},\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{end}
+
+\PYG{k}{end}
+
+\PYG{k}{function}\PYG{+w}{ }\PYG{n}{problem5}\PYG{p}{()}
+\PYG{+w}{    }\PYG{c}{\PYGZsh{} He, C, Si, Ar and Xe}
+\PYG{+w}{    }\PYG{n}{Z}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{,}\PYG{l+m+mi}{6}\PYG{p}{,}\PYG{l+m+mi}{28}\PYG{p}{,}\PYG{l+m+mi}{40}\PYG{p}{,}\PYG{l+m+mi}{131}\PYG{p}{]}
+\PYG{+w}{    }\PYG{n}{m}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{l+m+mi}{4}\PYG{p}{,}\PYG{l+m+mi}{12}\PYG{p}{,}\PYG{l+m+mi}{28}\PYG{p}{,}\PYG{l+m+mi}{40}\PYG{p}{,}\PYG{l+m+mi}{131}\PYG{p}{]}
+\PYG{+w}{    }\PYG{n}{v0}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{2.2e8}\PYG{+w}{ }\PYG{c}{\PYGZsh{} cm/s}
+\PYG{+w}{    }\PYG{n}{v}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nd}{@.}\PYG{+w}{ }\PYG{n}{v0}\PYG{o}{*}\PYG{n}{Z}\PYG{o}{\PYGZca{}}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{o}{/}\PYG{l+m+mi}{3}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s}{Problem 5}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s}{ Stripping velocities:}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{v}
+\PYG{+w}{        }\PYG{n}{print}\PYG{p}{(}\PYG{n}{round}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sigdigits}\PYG{o}{=}\PYG{l+m+mi}{5}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{},\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{end}
+
+\PYG{+w}{    }\PYG{n}{ZsZ}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nd}{@.}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{exp}\PYG{p}{(}\PYG{o}{\PYGZhy{}}\PYG{l+m+mf}{0.92}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{v}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{v}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{n}{i}\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n}{ZsZ}
+\PYG{+w}{        }\PYG{n}{print}\PYG{p}{(}\PYG{n}{round}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{sigdigits}\PYG{o}{=}\PYG{l+m+mi}{5}\PYG{p}{),}\PYG{+w}{ }\PYG{l+s}{\PYGZdq{},\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{end}
+\PYG{k}{end}
+
+\PYG{k}{function}\PYG{+w}{ }\PYG{n}{problem6}\PYG{p}{()}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Problem 6\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{I}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{1e\PYGZhy{}3}
+\PYG{+w}{    }\PYG{n}{t}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{600}
+\PYG{+w}{    }\PYG{n}{e}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{1.602e\PYGZhy{}19}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{n}{Q}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{I}\PYG{o}{*}\PYG{n}{t}
+\PYG{+w}{    }\PYG{n}{N}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Q}\PYG{o}{/}\PYG{n}{e}
+\PYG{+w}{    }\PYG{n}{A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{200}
+\PYG{+w}{    }\PYG{n}{Φ}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{N}\PYG{o}{/}\PYG{n}{A}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Problem 6. Part 1.\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{n}{Φ}\PYG{p}{)}
+\PYG{c}{\PYGZsh{} SRIM As (100 keV) into Si \PYGZhy{} Concentration at Average Range (714.9 Å)}
+\PYG{c}{\PYGZsh{} Units: distribution is (Atoms/cm³)/(Atoms/cm²), multiply by dose to get Atoms/cm³}
+
+\PYG{c}{\PYGZsh{} ── 1. Raw SRIM data ──────────────────────────────────────────────────────────}
+\PYG{c}{\PYGZsh{} Depth in Angstroms, As distribution in (atoms/cm³)/(atoms/cm²)}
+\PYG{n}{depth\PYGZus{}A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}
+\PYG{+w}{    }\PYG{l+m+mf}{150.100}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{300.100}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{450.100}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{600.100}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{750.100}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{900.100}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{1050.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1200.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1350.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1500.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1650.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1800.10}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{1950.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2100.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2250.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2400.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2550.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2700.10}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{2850.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3000.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3150.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3300.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3450.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3600.10}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{3750.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3900.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4050.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4200.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4350.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4500.10}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{4650.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4800.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4950.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{5100.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{5250.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{5400.10}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{5550.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{5700.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{5850.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6000.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6150.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6300.10}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{6450.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6600.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6750.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6900.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{7050.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{7200.10}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{7350.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{7500.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{7650.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{7800.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{7950.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{8100.10}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{8250.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{8400.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{8550.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{8700.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{8850.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9000.10}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{9150.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9300.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9450.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9600.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9750.10}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9900.10}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{10050.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{10200.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{10350.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{10500.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{10650.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{10800.1}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{10950.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{11100.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{11250.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{11400.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{11550.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{11700.1}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{11850.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{12000.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{12150.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{12300.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{12450.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{12600.1}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{12750.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{12900.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{13050.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{13200.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{13350.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{13500.1}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{13650.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{13800.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{13950.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{14100.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{14250.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{14400.1}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{14550.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{14700.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{14850.1}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{15000.1}
+\PYG{p}{]}
+
+\PYG{n}{as\PYGZus{}dist}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}
+\PYG{+w}{    }\PYG{l+m+mf}{0.0000e+00}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.0000e+00}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.0000e+00}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6.6667e+01}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.6667e+02}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.0000e+02}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{9.3334e+02}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.3333e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3.1334e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4.5334e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6.0001e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9.0001e+03}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{1.2267e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.5200e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.7867e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.2667e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.7934e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3.1867e+04}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{3.6467e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4.0667e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4.6934e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{5.5600e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6.2334e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6.6400e+04}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{6.6600e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{7.8000e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{8.5067e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9.1934e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9.6534e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0187e+05}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{1.0733e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.1060e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.2313e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.2253e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.3053e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.3260e+05}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{1.4047e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.4160e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.4260e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.5000e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.5507e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.4947e+05}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{1.6100e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.5647e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.5360e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.4880e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.5140e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.4900e+05}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{1.4967e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.5447e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.4987e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.4693e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.4193e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.3913e+05}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{1.3453e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.3627e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.2993e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.1833e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.1580e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.1407e+05}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{1.0940e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0607e+05}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9.7067e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9.1200e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{8.5934e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{8.4800e+04}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{7.8467e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{7.4200e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6.3534e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6.6534e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6.3067e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{5.6867e+04}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{5.3467e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4.8000e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4.3000e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4.0400e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3.9134e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3.5467e+04}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{3.1000e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.9334e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.6000e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.4867e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.9734e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.9600e+04}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{1.7800e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.3467e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.4467e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.0333e+04}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{9.6668e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1.1400e+04}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{7.6667e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{7.2001e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{7.1334e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{6.4667e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4.8667e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{4.8667e+03}\PYG{p}{,}
+\PYG{+w}{    }\PYG{l+m+mf}{4.1334e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{3.7334e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.4667e+03}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{2.0000e+03}
+\PYG{p}{]}
+
+\PYG{c}{\PYGZsh{} ── 2. Ion implant parameters ─────────────────────────────────────────────────}
+\PYG{n}{Rp}\PYG{+w}{         }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{714.9}\PYG{+w}{          }\PYG{c}{\PYGZsh{} Average range (Å) — from SRIM header}
+\PYG{n}{dose}\PYG{+w}{       }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{1.9e16}\PYG{+w}{           }\PYG{c}{\PYGZsh{} Implant dose (ions/cm²) — adjust as needed}
+\PYG{n}{target\PYGZus{}depth}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Rp}\PYG{+w}{           }\PYG{c}{\PYGZsh{} Query depth = average range}
+
+\PYG{c}{\PYGZsh{} ── 3. Linear interpolation at target depth ───────────────────────────────────}
+\PYG{k}{function}\PYG{+w}{ }\PYG{n}{interp1}\PYG{p}{(}\PYG{n}{x}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{y}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{xi}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{searchsortedlast}\PYG{p}{(}\PYG{n}{x}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{xi}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{clamp}\PYG{p}{(}\PYG{n}{i}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{length}\PYG{p}{(}\PYG{n}{x}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{t}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{xi}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{x}\PYG{p}{[}\PYG{n}{i}\PYG{p}{])}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{x}\PYG{p}{[}\PYG{n}{i}\PYG{o}{+}\PYG{l+m+mi}{1}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{x}\PYG{p}{[}\PYG{n}{i}\PYG{p}{])}
+\PYG{+w}{    }\PYG{k}{return}\PYG{+w}{ }\PYG{n}{y}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n}{t}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{y}\PYG{p}{[}\PYG{n}{i}\PYG{o}{+}\PYG{l+m+mi}{1}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{y}\PYG{p}{[}\PYG{n}{i}\PYG{p}{])}
+\PYG{k}{end}
+
+\PYG{n}{dist\PYGZus{}at\PYGZus{}Rp}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{interp1}\PYG{p}{(}\PYG{n}{depth\PYGZus{}A}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{as\PYGZus{}dist}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{target\PYGZus{}depth}\PYG{p}{)}\PYG{+w}{   }\PYG{c}{\PYGZsh{} (atoms/cm³)/(atoms/cm²)}
+
+\PYG{c}{\PYGZsh{} ── 4. Concentration = distribution × dose ───────────────────────────────────}
+\PYG{n}{concentration}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{dist\PYGZus{}at\PYGZus{}Rp}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{dose}\PYG{+w}{   }\PYG{c}{\PYGZsh{} atoms/cm³}
+
+\PYG{c}{\PYGZsh{} ── 5. Results ────────────────────────────────────────────────────────────────}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}=\PYGZdq{}}\PYG{+w}{ }\PYG{o}{\PYGZca{}}\PYG{+w}{ }\PYG{l+m+mi}{55}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}  As Ion Concentration at Average Range (Rp)\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}=\PYGZdq{}}\PYG{+w}{ }\PYG{o}{\PYGZca{}}\PYG{+w}{ }\PYG{l+m+mi}{55}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}  Target depth          : }\PYG{l+s+si}{\PYGZdl{}target\PYGZus{}depth}\PYG{l+s}{ Å}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}  Implant dose          : }\PYG{l+s+si}{\PYGZdl{}dose}\PYG{l+s}{ ions/cm²}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}  Distribution value    : }\PYG{l+s+si}{\PYGZdl{}dist\PYGZus{}at\PYGZus{}Rp}\PYG{l+s}{ (atoms/cm³)/(atoms/cm²)}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}  Concentration         : }\PYG{l+s+si}{\PYGZdl{}concentration}\PYG{l+s}{ atoms/cm³}\PYG{l+s+se}{\PYGZbs{}n}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}=\PYGZdq{}}\PYG{+w}{ }\PYG{o}{\PYGZca{}}\PYG{+w}{ }\PYG{l+m+mi}{55}\PYG{p}{)}
+
+\PYG{k}{end}
+
+\PYG{k}{function}\PYG{+w}{ }\PYG{n}{problem7}\PYG{p}{()}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Problem 7\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{E}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{100}\PYG{l+s+sa}{u}\PYG{l+s}{\PYGZdq{}keV\PYGZdq{}}
+\PYG{+w}{    }\PYG{n}{m}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{o}{*}\PYG{l+m+mi}{75}\PYG{l+s+sa}{u}\PYG{l+s}{\PYGZdq{}u\PYGZdq{}}
+\PYG{+w}{    }\PYG{n}{v}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{upreferred}\PYG{p}{(}\PYG{o}{√}\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{o}{*}\PYG{n}{E}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{m}\PYG{p}{))}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{n}{v}\PYG{p}{)}
+\PYG{k}{end}
+
+\PYG{k}{function}\PYG{+w}{ }\PYG{n}{problem8}\PYG{p}{()}\PYG{+w}{ }
+\PYG{+w}{   }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Problem 8\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{   }\PYG{n}{E}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{3}\PYG{l+s+sa}{u}\PYG{l+s}{\PYGZdq{}keV\PYGZdq{}}
+\PYG{+w}{   }\PYG{n}{N}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.8}\PYG{o}{*}\PYG{n}{E}\PYG{+w}{ }
+\PYG{+w}{   }\PYG{n}{E\PYGZus{}d}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{15}\PYG{l+s+sa}{u}\PYG{l+s}{\PYGZdq{}eV\PYGZdq{}}
+\PYG{+w}{   }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Damage energy: }\PYG{l+s+si}{\PYGZdl{}N}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{   }\PYG{n}{d}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{upreferred}\PYG{p}{(}\PYG{l+m+mf}{0.8}\PYG{o}{*}\PYG{n}{N}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{l+m+mi}{2}\PYG{o}{*}\PYG{n}{E\PYGZus{}d}\PYG{p}{))}
+\PYG{+w}{   }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Displacements: }\PYG{l+s+si}{\PYGZdl{}d}\PYG{l+s}{ displacements\PYGZdq{}}\PYG{p}{)}
+\PYG{k}{end}
+
+\PYG{k}{function}\PYG{+w}{ }\PYG{n}{problem9}\PYG{p}{()}
+\PYG{+w}{   }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}Problem 9\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{E}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{100}\PYG{l+s+sa}{u}\PYG{l+s}{\PYGZdq{}keV\PYGZdq{}}
+\PYG{+w}{    }\PYG{n}{v\PYGZus{}E}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0.8}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{E}
+\PYG{+w}{    }\PYG{n}{ρ}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{7.87}\PYG{l+s+sa}{u}\PYG{l+s}{\PYGZdq{}g/cm\PYGZca{}3\PYGZdq{}}
+\PYG{+w}{    }\PYG{n}{N\PYGZus{}A}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{AvogadroConstant}
+\PYG{+w}{    }\PYG{n}{M}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{55.845}\PYG{l+s+sa}{u}\PYG{l+s}{\PYGZdq{}g/mol\PYGZdq{}}
+\PYG{+w}{    }\PYG{n}{N}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{ρ}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{N\PYGZus{}A}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{n}{M}
+\PYG{+w}{    }\PYG{n}{E\PYGZus{}d}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{44}\PYG{l+s+sa}{u}\PYG{l+s}{\PYGZdq{}eV\PYGZdq{}}
+\PYG{+w}{    }\PYG{n}{R}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{340}\PYG{l+s+sa}{u}\PYG{l+s}{\PYGZdq{}Å\PYGZdq{}}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}N = }\PYG{l+s+si}{\PYGZdl{}N}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{dpa}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{uconvert}\PYG{p}{(}\PYG{l+s+sa}{u}\PYG{l+s}{\PYGZdq{}cm\PYGZca{}2\PYGZdq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{0.4}\PYG{o}{*}\PYG{n}{v\PYGZus{}E}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{N}\PYG{o}{*}\PYG{n}{R}\PYG{o}{*}\PYG{n}{E\PYGZus{}d}\PYG{p}{))}
+\PYG{+w}{    }\PYG{n}{println}\PYG{p}{(}\PYG{l+s}{\PYGZdq{}dpa = }\PYG{l+s+si}{\PYGZdl{}dpa}\PYG{l+s}{\PYGZdq{}}\PYG{p}{)}
+\PYG{k}{end}
+
+\PYG{c}{\PYGZsh{}  problem1()}
+\PYG{c}{\PYGZsh{}  problem2()}
+\PYG{c}{\PYGZsh{}  problem3and4()}
+\PYG{c}{\PYGZsh{}  problem5()}
+\PYG{n}{problem6}\PYG{p}{()}
+\PYG{c}{\PYGZsh{}  problem7()}
+\PYG{c}{\PYGZsh{}  problem8()}
+\PYG{c}{\PYGZsh{}  problem9()}
+\end{MintedVerbatim}
